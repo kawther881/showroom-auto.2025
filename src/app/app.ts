@@ -1,29 +1,31 @@
-import { Component,input, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HeadBar } from "./components/head-bar/head-bar";
+import { HeadBar } from './components/head-bar/head-bar';
 import { SearchBar } from './components/search-bar/search-bar';
 import { Auto } from './Interfaces/auto';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, HeadBar, SearchBar],
+  imports: [RouterOutlet,HeadBar,SearchBar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
   protected readonly title = signal('showroom-auto');
+
+  //initialiser un objet (Auto) sans ietre obligé d'initialiser toutes les propriétés une à une
   selectedAuto:Auto|null=null
 
-  selectAuto(auto:Auto){
+  selectAuto(auto:Auto)
+  {
     this.selectedAuto=auto
   }
-
-  showAuto(auto:Auto){
+  showAuto(auto:Auto)
+  {
     this.selectedAuto=auto
   }
-
-
-  autoList:Auto[]=[
+  autoList:Auto[]=
+  [
     {     
       id:1,
       brand: "Mercedes Benz",

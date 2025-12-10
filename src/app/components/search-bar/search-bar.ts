@@ -1,24 +1,31 @@
-import { Component, EventEmitter, Input,Output} from '@angular/core';
-
+import { Component, EventEmitter, Input, input, Output, output } from '@angular/core';
 import { Auto } from '../../Interfaces/auto';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, NgClass, NgStyle } from '@angular/common';
+
+
 @Component({
   selector: 'app-search-bar',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, NgClass, NgStyle],
   templateUrl: './search-bar.html',
   styleUrl: './search-bar.css',
 })
 export class SearchBar {
 @Input() autos: Auto[]=[]
-@Output() onSelectAuto=new EventEmitter<Auto>()
+@Output() onselectAuto= new EventEmitter<Auto>()
   selectedAutos:Auto[]=[]
 
 selectAutoList(brand : string){
   this.selectedAutos=this.autos.filter(x=>
     x.brand.toLowerCase().startsWith(brand.toLowerCase()))
 }
+showDetails(auto:Auto)
+{
+  this.onselectAuto.emit(auto)
+}
 
-showdetails(auto:Auto){
-  this.onSelectAuto.emit(auto)
+autoTitleStyle(auto:Auto){
+  if(auto.power>=10)
+    return{'background-color':'#f5f799ff'}
+  else return{'background-color':'#ADD8E6'}
 }
 }

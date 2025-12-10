@@ -7,17 +7,20 @@
 </div>
 </div>
 <div class="container auto-container">
-  @for (auto of selectedAutos; track auto.id) {
+  @for (auto of selectedAutos; track auto.id; let indice=$index; let even=$even; let odd=$odd) {
   <div class="card" style="width: 18rem;">
   <img [src]="auto.photo"  class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">{{auto.brand}} - {{auto.model}}</h5>
+  <div class="card-body" [ngClass]="{'card-body-odd':odd,'card-body-even':even}">
+    <h5 class="card-title" [ngStyle]="autoTitleStyle(auto)">{{indice}}{{auto.brand}} - {{auto.model}}</h5>
     <p class="card-text">Power : {{auto.power}}</p>
     <p class="card-text">Price : {{auto.price|currency:'$'}}</p>
     <p class="card-text">Only : {{auto.availability}} units available</p>
 
-    <button class="btn btn-primary"
-    (click)="showdetails(auto)">More details</button>
+    <button class="btn btn-primary" (click)="showDetails(auto)">More details </button>
   </div>
-</div>}
+</div>
+  }
+  @empty {
+    <p>No cars found !</p>
+  }
 </div>

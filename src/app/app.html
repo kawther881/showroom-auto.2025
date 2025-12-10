@@ -1,11 +1,14 @@
-<app-head-bar /> 
-<app-search-bar [autos]="autoList" (onSelectAuto)="selectAuto($event)"></app-search-bar>
-
+<app-head-bar></app-head-bar>
+<app-search-bar [autos]="autoList" (onselectAuto)="selectAuto($event)"></app-search-bar>
 @if(selectedAuto){
 <div class="container">
     <div class="row">
-        <div class="col-4">
-            {{selectedAuto.description}}
+        <div class="col-6">
+            <img [src]="selectedAuto.photo" alt="">
+        </div>
+        <div class="col-6">
+           <h4>{{selectedAuto.brand}} {{selectedAuto.model}}</h4> 
+           <p>{{selectedAuto.description}}</p>
         </div>
     </div>
 </div>
